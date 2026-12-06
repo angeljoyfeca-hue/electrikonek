@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrician Dashboard | ElectriKonek</title>
+    <link rel="stylesheet" href="electriciandashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="logo.png" alt="ElectriKonek Logo">
+            <h2>ElectriKonek</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fas fa-house"></i> Dashboard
+            </button>
+            <button class="nav-link" data-page="requests">
+                <i class="fas fa-clipboard-list"></i> My Requests
+            </button>
+            <button class="nav-link" data-page="profile">
+                <i class="fas fa-user"></i> My Profile
+            </button>
+            <button class="nav-link" data-page="notifications">
+                <i class="fas fa-bell"></i> Notifications
+                <span class="notification-count" id="sideNotificationCount">2</span>
+            </button>
+            <button class="nav-link" data-page="settings">
+                <i class="fas fa-gear"></i> Settings
+            </button>
+            <button class="nav-link" data-page="logout">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="topbar-right">
+                <button class="notification-button" id="topNotificationButton" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="topNotificationCount">2</span>
+                </button>
+
+                <div class="profile-dropdown">
+                    <button class="profile-button" id="profileButton">
+                        <span class="avatar"><i class="fas fa-user"></i></span>
+                        <span id="topUserName">Juan Dela Cruz</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-menu" id="profileDropdown">
+                        <button data-page="profile"><i class="fas fa-user"></i> My Profile</button>
+                        <button data-page="settings"><i class="fas fa-gear"></i> Settings</button>
+                        <button data-page="logout"><i class="fas fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="dashboard">
+                <div class="welcome-banner">
+                    <div class="welcome-image">
+                        <i class="fas fa-helmet-safety"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h1>Welcome, <span id="welcomeName">Juan Dela Cruz</span>!</h1>
+                        <h2>Electrician Portal</h2>
+                        <p>Manage your requests, update your profile, and stay connected with customers.</p>
+                        <button class="primary-button" data-page="requests">
+                            View My Requests <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-clipboard-list"></i></div>
+                        <h2 id="totalRequests">12</h2>
+                        <p>Total Requests</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                        <h2 id="progressRequests">8</h2>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-circle-check"></i></div>
+                        <h2 id="completedRequests">3</h2>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-clipboard-list"></i> My Requests</h3>
+                            <button class="small-button" data-page="requests">View All <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Service Type</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardRequests">
+                                    <tr>
+                                        <td>Nov 22, 2026</td>
+                                        <td>Electrical Repair</td>
+                                        <td>Lambunao, Iloilo</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td><button class="view-button" data-request="REQ-2026-001">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nov 21, 2026</td>
+                                        <td>Wiring Installation</td>
+                                        <td>Poblacion, Lambunao</td>
+                                        <td><span class="status ongoing">Ongoing</span></td>
+                                        <td><button class="view-button" data-request="REQ-2026-002">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nov 20, 2026</td>
+                                        <td>Panel Repair</td>
+                                        <td>San Roque, Lambunao</td>
+                                        <td><span class="status approved">Approved</span></td>
+                                        <td><button class="view-button" data-request="REQ-2026-003">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                            <button class="small-button" data-page="notifications">View All <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        <div class="mini-notifications" id="dashboardNotifications">
+                            <div class="mini-notification">
+                                <i class="fas fa-circle-info"></i>
+                                <div><strong>New job request nearby.</strong><p>Nov 22, 2026</p></div>
+                            </div>
+                            <div class="mini-notification">
+                                <i class="fas fa-circle-info"></i>
+                                <div><strong>Your request has been updated.</strong><p>Nov 21, 2026</p></div>
+                            </div>
+                            <div class="mini-notification">
+                                <i class="fas fa-circle-info"></i>
+                                <div><strong>Payment received.</strong><p>Nov 20, 2026</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REQUESTS -->
+            <section class="page-section" id="requests">
+                <div class="page-heading">
+                    <h1><i class="fas fa-clipboard-list"></i> My Requests</h1>
+                    <p>Track and manage your service requests here.</p>
+                </div>
+
+                <div class="request-stats">
+                    <div class="request-stat"><h2 id="requestTotal">3</h2><p>Total Requests</p></div>
+                    <div class="request-stat"><h2 id="requestPending">1</h2><p>Pending</p></div>
+                    <div class="request-stat"><h2 id="requestApproved">1</h2><p>Approved</p></div>
+                    <div class="request-stat"><h2 id="requestCancelled">0</h2><p>Cancelled</p></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-clock-rotate-left"></i> Request History</h3>
+                        <select id="requestFilter">
+                            <option value="all">All Requests</option>
+                            <option value="pending">Pending</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="approved">Approved</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Service Type</th>
+                                    <th>Date Requested</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allRequests">
+                                <tr data-status="pending">
+                                    <td>REQ-2026-001</td><td>Electrical Repair</td><td>Nov 27, 2026 – 10:30 AM</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                    <td><button class="view-button" data-request="REQ-2026-001">View Details</button></td>
+                                </tr>
+                                <tr data-status="approved">
+                                    <td>REQ-2026-002</td><td>New Service Connection</td><td>Nov 21, 2026 – 04:15 PM</td>
+                                    <td><span class="status approved">Approved</span></td>
+                                    <td><button class="view-button" data-request="REQ-2026-002">View Details</button></td>
+                                </tr>
+                                <tr data-status="cancelled">
+                                    <td>REQ-2026-003</td><td>Panel Repair</td><td>Nov 20, 2026 – 09:40 AM</td>
+                                    <td><span class="status cancelled">Cancelled</span></td>
+                                    <td><button class="view-button" data-request="REQ-2026-003">View Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page-section" id="profile">
+                <div class="page-heading">
+                    <h1><i class="fas fa-user"></i> My Profile</h1>
+                </div>
+
+                <div class="profile-panel">
+                    <div class="profile-summary">
+                        <div class="large-avatar"><i class="fas fa-user"></i></div>
+                        <h2 id="profileName">Juan Dela Cruz</h2>
+                        <p>Electrician</p>
+                        <hr>
+                        <p><i class="fas fa-phone"></i> <span id="profilePhone">0917 123 4567</span></p>
+                        <p><i class="fas fa-envelope"></i> <span id="profileEmail">juandelacruz@email.com</span></p>
+                        <p><i class="fas fa-location-dot"></i> <span id="profileLocation">Lambunao, Iloilo</span></p>
+                    </div>
+
+                    <div class="profile-details">
+                        <h2>Personal Information</h2>
+                        <div class="detail-row"><strong>Full Name:</strong><span id="detailName">Juan Dela Cruz</span></div>
+                        <div class="detail-row"><strong>Email Address:</strong><span id="detailEmail">juandelacruz@email.com</span></div>
+                        <div class="detail-row"><strong>Contact Number:</strong><span id="detailPhone">0917 123 4567</span></div>
+                        <div class="detail-row"><strong>Location:</strong><span id="detailLocation">Lambunao, Iloilo</span></div>
+                        <div class="detail-row"><strong>Specialization:</strong><span id="detailSpecialization">Electrical Installation and Repair</span></div>
+                        <div class="detail-row"><strong>Member Since:</strong><span>November 2026</span></div>
+                        <button class="primary-button edit-button" id="editProfileButton"><i class="fas fa-pen"></i> Edit Profile</button>
+                    </div>
+                </div>
+
+                <form class="edit-profile-form" id="editProfileForm" hidden>
+                    <h2>Edit Profile Information</h2>
+                    <label>Full Name<input type="text" id="editName" required></label>
+                    <label>Email Address<input type="email" id="editEmail" required></label>
+                    <label>Contact Number<input type="tel" id="editPhone" required></label>
+                    <label>Location<input type="text" id="editLocation" required></label>
+                    <label>Specialization<input type="text" id="editSpecialization" required></label>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">Save Changes</button>
+                        <button type="button" class="secondary-button" id="cancelEdit">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="page-section" id="notifications">
+                <div class="page-heading">
+                    <h1><i class="fas fa-bell"></i> Notifications</h1>
+                    <p>Stay updated with your latest activities.</p>
+                </div>
+
+                <div class="panel notification-panel">
+                    <div class="notification-item">
+                        <i class="fas fa-circle-info"></i>
+                        <div><h3>New job request nearby.</h3><p>A new service request was submitted in your area.</p><small>November 22, 2026 - 10:30 AM</small></div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-circle-info"></i>
+                        <div><h3>Your request has been updated.</h3><p>Your request for Electrical Repair has been updated.</p><small>November 21, 2026 - 04:15 PM</small></div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-circle-info"></i>
+                        <div><h3>Payment received.</h3><p>Payment for your recent service has been received.</p><small>November 20, 2026 - 09:40 AM</small></div>
+                    </div>
+                    <button class="primary-button clear-button" id="clearNotifications"><i class="fas fa-trash"></i> Clear All Notifications</button>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page-section" id="settings">
+                <div class="page-heading">
+                    <h1><i class="fas fa-gear"></i> Settings</h1>
+                    <p>Manage your account preferences.</p>
+                </div>
+
+                <div class="settings-grid">
+                    <button class="setting-card" data-setting="password"><i class="fas fa-lock"></i><span><strong>Change Password</strong><small>Update your password for better security.</small></span><i class="fas fa-arrow-right"></i></button>
+                    <button class="setting-card" data-setting="notifications"><i class="fas fa-bell"></i><span><strong>Notification Settings</strong><small>Manage how you receive notifications.</small></span><i class="fas fa-arrow-right"></i></button>
+                    <button class="setting-card" data-setting="account"><i class="fas fa-gear"></i><span><strong>Account Settings</strong><small>Update your account information.</small></span><i class="fas fa-arrow-right"></i></button>
+                    <button class="setting-card" data-setting="appearance"><i class="fas fa-palette"></i><span><strong>Appearance</strong><small>Customize the look and feel of the application.</small></span><i class="fas fa-arrow-right"></i></button>
+                    <button class="setting-card" data-setting="help"><i class="fas fa-circle-info"></i><span><strong>Help & Support</strong><small>Get help with common questions.</small></span><i class="fas fa-arrow-right"></i></button>
+                    <button class="setting-card" data-setting="about"><i class="fas fa-file-lines"></i><span><strong>About ElectriKonek</strong><small>Learn more about ElectriKonek.</small></span><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- LOGOUT -->
+            <section class="page-section" id="logout">
+                <div class="logout-panel">
+                    <div class="logout-icon"><i class="fas fa-right-from-bracket"></i></div>
+                    <h1>Are you sure you want to logout?</h1>
+                    <p>You will be redirected to the login page.</p>
+                    <div class="logout-actions">
+                        <button class="secondary-button" id="cancelLogout"><i class="fas fa-xmark"></i> Cancel</button>
+                        <button class="primary-button" id="confirmLogout"><i class="fas fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div class="modal" id="messageModal">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        <h2 id="modalTitle">Details</h2>
+        <div id="modalBody"></div>
+        <button class="primary-button" id="modalOkay">Close</button>
+    </div>
+</div>
+
+<script src="electriciandashboard.js"></script>
+</body>
+</html>

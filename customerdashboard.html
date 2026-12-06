@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | ElectriKonek</title>
+    <link rel="stylesheet" href="customerdashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-container">
+            <img src="logo.png" alt="ElectriKonek Logo">
+            <h3>WEB APPLICATION</h3>
+            <p>System Flow and Web Design</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="requests">
+                <span>▤</span> My Requests
+            </button>
+
+            <button class="nav-link" data-page="profile">
+                <span>♟</span> My Profile
+            </button>
+
+            <button class="nav-link" data-page="notifications">
+                <span>♟</span> Notifications
+                <span class="notification-count" id="notificationCount">2</span>
+            </button>
+
+            <button class="nav-link" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span>➜</span> Logout
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>⚡ ElectriKonek</strong>
+            <small>Powering a More Connected Community</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="topbar-spacer"></div>
+
+            <div class="user-menu">
+                <div class="small-avatar" id="topAvatar">MS</div>
+                <span id="topName">Maria Santos</span>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <h1 class="page-title">Customer Dashboard</h1>
+
+            <div class="welcome-card">
+
+                <div class="welcome-avatar" id="welcomeAvatar">MS</div>
+
+                <div class="welcome-content">
+
+                    <h2>Welcome, <span id="welcomeName">Maria Santos</span>!</h2>
+
+                    <p>
+                        Find and request electrical services
+                        from trusted electricians in your area.
+                    </p>
+
+                    <button class="primary-button" id="newRequestButton">
+                        Request a Service →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <h2 id="totalRequests">3</h2>
+                    <p>Total Requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <h2 id="inProgress">1</h2>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <h2 id="completed">2</h2>
+                    <p>Completed</p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Recent Requests</h2>
+                    <button class="text-button" data-goto="requests">
+                        View All →
+                    </button>
+                </div>
+
+                <div id="recentRequests"></div>
+
+            </div>
+
+        </section>
+
+        <!-- MY REQUESTS PAGE -->
+        <section class="page" id="requests">
+
+            <h1 class="page-title">My Requests</h1>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Service Request History</h2>
+
+                    <button class="primary-button" id="newRequestButton2">
+                        + New Request
+                    </button>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Date</th>
+                                <th>Service Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="content-card tracking-card" id="trackingCard">
+
+                <h2>Track Request</h2>
+
+                <div class="tracking-progress">
+
+                    <div class="tracking-step" id="step1">
+                        <span>✓</span>
+                        <strong>Requested</strong>
+                    </div>
+
+                    <div class="tracking-line" id="line1"></div>
+
+                    <div class="tracking-step" id="step2">
+                        <span>✓</span>
+                        <strong>In Progress</strong>
+                    </div>
+
+                    <div class="tracking-line" id="line2"></div>
+
+                    <div class="tracking-step" id="step3">
+                        <span>✓</span>
+                        <strong>Completed</strong>
+                    </div>
+
+                </div>
+
+                <h3>Request Information</h3>
+
+                <div id="requestInformation"></div>
+
+                <hr>
+
+                <h3>Tracking History</h3>
+
+                <div id="trackingHistory"></div>
+
+            </div>
+
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section class="page" id="profile">
+
+            <h1 class="page-title">My Profile</h1>
+
+            <div class="content-card profile-card">
+
+                <div class="profile-top">
+
+                    <div class="profile-picture-container">
+
+                        <div class="profile-picture" id="profilePhoto">MS</div>
+
+                        <label class="photo-button" for="photoInput">
+                            Change Photo
+                        </label>
+
+                        <input type="file" id="photoInput" accept="image/*" hidden>
+
+                    </div>
+
+                    <div class="profile-details">
+
+                        <h2 id="profileName">Maria Santos</h2>
+                        <h3>Customer</h3>
+
+                        <p>☎ <span id="profilePhone"></span></p>
+                        <p>✉ <span id="profileEmail"></span></p>
+                        <p>📍 <span id="profileAddress"></span></p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h2>Account Information</h2>
+
+                <p><strong>Email Address:</strong> <span id="accountEmail"></span></p>
+                <p><strong>Account Type:</strong> Customer</p>
+
+                <button class="primary-button edit-button" id="editProfileButton">
+                    ✎ Edit Profile
+                </button>
+
+                <form id="profileForm" class="hidden">
+
+                    <label>Full Name</label>
+                    <input type="text" id="editName" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" id="editPhone" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="editEmail" required>
+
+                    <label>Address</label>
+                    <input type="text" id="editAddress" required>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-button">
+                            Save Profile
+                        </button>
+
+                        <button type="button" class="secondary-button" id="cancelEdit">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS PAGE -->
+        <section class="page" id="notifications">
+
+            <h1 class="page-title">Notifications</h1>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Recent Notifications</h2>
+
+                    <button class="text-button" id="markAllRead">
+                        Mark All as Read
+                    </button>
+                </div>
+
+                <div id="notificationList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <h1 class="page-title">Settings</h1>
+
+            <div class="settings-grid">
+
+                <!-- CHANGE PASSWORD -->
+                <div class="content-card">
+
+                    <h2>🔒 Change Password</h2>
+
+                    <form id="passwordForm">
+
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password" required>
+
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password" required>
+
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+
+                        <button class="primary-button full-button" type="submit">
+                            Update Password
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- NOTIFICATION SETTINGS -->
+                <div class="content-card">
+
+                    <h2>🔔 Notification Settings</h2>
+
+                    <label class="toggle-row">
+                        Email Notifications
+                        <input type="checkbox" id="emailNotif" checked>
+                    </label>
+
+                    <label class="toggle-row">
+                        Push Notifications
+                        <input type="checkbox" id="pushNotif" checked>
+                    </label>
+
+                    <label class="toggle-row">
+                        Desktop Notifications
+                        <input type="checkbox" id="desktopNotif">
+                    </label>
+
+                    <button class="primary-button full-button" id="saveNotificationSettings">
+                        Save Notification Settings
+                    </button>
+
+                </div>
+
+                <!-- ACCOUNT SETTINGS -->
+                <div class="content-card">
+
+                    <h2>⚙ Account Settings</h2>
+
+                    <label>Language</label>
+                    <select id="language">
+                        <option value="English">English</option>
+                        <option value="Filipino">Filipino</option>
+                    </select>
+
+                    <label>Theme</label>
+                    <select id="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+
+                    <label>Time Zone</label>
+                    <select id="timezone">
+                        <option value="Asia/Manila">(UTC+08:00) Manila</option>
+                    </select>
+
+                    <button class="primary-button full-button" id="saveAccountSettings">
+                        Save Settings
+                    </button>
+
+                </div>
+
+                <!-- APPEARANCE -->
+                <div class="content-card">
+
+                    <h2>Appearance</h2>
+
+                    <label>Display Density</label>
+                    <select id="density">
+                        <option value="normal">Normal</option>
+                        <option value="compact">Compact</option>
+                        <option value="comfortable">Comfortable</option>
+                    </select>
+
+                    <label>Sidebar Style</label>
+                    <select id="sidebarStyle">
+                        <option value="default">Default</option>
+                        <option value="dark">Dark</option>
+                    </select>
+
+                    <label>Header Style</label>
+                    <select id="headerStyle">
+                        <option value="gradient">Gradient</option>
+                        <option value="solid">Solid</option>
+                    </select>
+
+                    <button class="primary-button full-button" id="applyAppearance">
+                        Apply Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LOGOUT PAGE -->
+        <section class="page" id="logout">
+
+            <div class="logout-card">
+
+                <div class="success-icon">✓</div>
+
+                <h1>You have been logged out!</h1>
+
+                <p>Thank you for using ElectriKonek.</p>
+
+                <button class="primary-button" id="backToLogin">
+                    ← Back to Login
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="customerdashboard.js"></script>
+
+</body>
+</html>

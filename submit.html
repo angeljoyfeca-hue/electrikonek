@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3c91">
+
+    <title>ElectriKonek | Registration Submitted</title>
+
+    <link rel="stylesheet" href="submit.css">
+</head>
+
+<body>
+
+    <main class="submitted-page">
+
+        <section class="branding-panel">
+
+            <div class="branding-content">
+
+                <div class="logo-frame">
+                    <img src="logo.png" alt="ElectriKonek Logo">
+                </div>
+
+                <h1 class="brand-name">
+                    Electri<span>Konek</span>
+                </h1>
+
+                <h2 class="brand-motto">
+                    SAFE. FAST. RELIABLE
+                </h2>
+
+                <div class="brand-divider"></div>
+
+                <p class="brand-description">
+                    CONNECTING YOU WITH<br>
+                    LICENSED ELECTRICIANS<br>
+                    WHEN YOU NEED IT.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="content-panel">
+
+            <div class="top-navigation">
+
+                <div class="progress-counter">
+                    <span>4 / 10</span>
+                </div>
+
+                <div class="progress-dots">
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <button type="button" class="home-button" id="homeButton">
+                    <span class="home-icon">⌂</span>
+                    Home
+                </button>
+
+            </div>
+
+            <div class="success-section">
+
+                <div class="success-icon">
+
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="50" cy="50" r="47" fill="#13b96a"/>
+
+                        <path d="M27 51 L43 67 L75 34"
+                            fill="none"
+                            stroke="white"
+                            stroke-width="10"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                    </svg>
+
+                </div>
+
+                <h1>Registration Submitted!</h1>
+
+                <h2 id="successMessage">
+                    You have successfully submitted your registration request.
+                </h2>
+
+                <p class="success-description">
+                    Your registration request is now under review.
+                    Please wait for the system administrator to verify
+                    your information and submitted documents.
+                </p>
+
+            </div>
+
+            <div class="registration-progress">
+
+                <div class="progress-line">
+                    <div class="progress-line-active"></div>
+                </div>
+
+                <div class="progress-step completed">
+
+                    <div class="step-icon">✓</div>
+
+                    <h3>Account</h3>
+                    <p>Registered</p>
+
+                </div>
+
+                <div class="progress-step current">
+
+                    <div class="step-icon">◷</div>
+
+                    <h3>Under</h3>
+                    <p>Verification</p>
+
+                </div>
+
+                <div class="progress-step">
+
+                    <div class="step-icon">✓</div>
+
+                    <h3>Approved</h3>
+
+                </div>
+
+                <div class="progress-step">
+
+                    <div class="step-icon">♙</div>
+
+                    <h3>Access Granted</h3>
+
+                </div>
+
+            </div>
+
+            <section class="details-section">
+
+                <div class="details-heading">
+
+                    <span class="document-icon">▤</span>
+
+                    Registration Details
+
+                </div>
+
+                <div class="details-card">
+
+                    <div class="details-column">
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">♟</span>
+
+                            <span class="detail-label">Name:</span>
+
+                            <span class="detail-value" id="userName">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">✉</span>
+
+                            <span class="detail-label">Email Address:</span>
+
+                            <span class="detail-value" id="userEmail">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">▣</span>
+
+                            <span class="detail-label">Account Type:</span>
+
+                            <span class="detail-value" id="userType">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="details-column">
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">☎</span>
+
+                            <span class="detail-label">Contact Number:</span>
+
+                            <span class="detail-value" id="userContact">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">♙</span>
+
+                            <span class="detail-label">Username:</span>
+
+                            <span class="detail-value" id="userUsername">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-icon">▦</span>
+
+                            <span class="detail-label">Submitted On:</span>
+
+                            <span class="detail-value" id="submittedDate">
+                                Loading...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="notification-box">
+
+                <div class="info-icon">i</div>
+
+                <div class="notification-content">
+
+                    <h3>Note:</h3>
+
+                    <p>
+                        You will be notified through your registered email
+                        once your account has been reviewed and approved.
+                    </p>
+
+                    <p>
+                        Thank you for choosing ElectriKonek!
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="action-section">
+
+                <button type="button" class="login-button" id="loginButton">
+
+                    <span>←</span>
+
+                    Back to Login
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="submit.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3c91">
+
+    <title>ElectriKonek | Account Access</title>
+
+    <link rel="stylesheet" href="select.css">
+</head>
+
+<body>
+
+    <main class="access-page">
+
+        <section class="branding-panel">
+
+            <div class="branding-content">
+
+                <div class="logo-frame">
+                    <img src="logo.png" alt="ElectriKonek Logo">
+                </div>
+
+                <h1 class="brand-name">
+                    Electri<span>Konek</span>
+                </h1>
+
+                <div class="brand-underline"></div>
+
+                <p class="brand-description">
+                    ACCOUNT ACCESS PORTAL
+                </p>
+
+                <div class="description-divider"></div>
+
+                <p class="brand-motto">
+                    SAFE. FAST.<br>
+                    RELIABLE.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="account-panel">
+
+            <div class="account-content">
+
+                <header class="page-header">
+
+                    <h2 id="accountTitle">Account Access</h2>
+
+                    <p id="pageSubtitle">
+                        Choose an option to continue.
+                    </p>
+
+                </header>
+
+                <div class="account-options" id="accountOptions">
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button class="option-card" type="button" id="loginButton">
+
+                        <div class="option-icon login-icon">
+
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+                                <circle cx="100" cy="45" r="34" fill="#124b9e"/>
+
+                                <path d="M42 135 C42 95 65 82 100 82 C135 82 158 95 158 135 V150 H42 Z" fill="#124b9e"/>
+
+                                <path d="M70 91 L100 125 L130 91" fill="none" stroke="#ffffff" stroke-width="5"/>
+
+                                <path d="M90 120 L100 137 L110 120" fill="#ffffff"/>
+
+                                <rect x="25" y="145" width="150" height="45" rx="9" fill="#124b9e"/>
+
+                                <path d="M85 155 H115 V180 H85 Z" fill="#ffffff"/>
+
+                                <path d="M91 161 H109 V176 H91 Z" fill="#124b9e"/>
+
+                                <path d="M94 161 V153 H106 V161" fill="none" stroke="#ffffff" stroke-width="3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="option-title">Login</span>
+
+                        <span class="option-description">
+                            Access your account.
+                        </span>
+
+                        <span class="arrow-button">
+                            <span class="arrow"></span>
+                        </span>
+
+                    </button>
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button class="option-card" type="button" id="registerButton">
+
+                        <div class="option-icon register-icon">
+
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+                                <path d="M35 20 H135 L165 50 V165 Q165 180 150 180 H35 Q20 180 20 165 V35 Q20 20 35 20 Z"
+                                    fill="none" stroke="#124b9e" stroke-width="12" stroke-linejoin="round"/>
+
+                                <path d="M135 20 V50 H165" fill="none" stroke="#124b9e" stroke-width="12"/>
+
+                                <circle cx="88" cy="70" r="22" fill="#124b9e"/>
+
+                                <path d="M55 125 C55 100 70 90 88 90 C106 90 121 100 121 125" fill="#124b9e"/>
+
+                                <path d="M45 140 H125" stroke="#124b9e" stroke-width="9" stroke-linecap="round"/>
+
+                                <path d="M45 160 H105" stroke="#124b9e" stroke-width="9" stroke-linecap="round"/>
+
+                                <circle cx="155" cy="150" r="34" fill="#124b9e"/>
+
+                                <path d="M155 132 V168 M137 150 H173" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="option-title">Register</span>
+
+                        <span class="option-description" id="registerDescription">
+                            Create a new account.
+                        </span>
+
+                        <span class="arrow-button">
+                            <span class="arrow"></span>
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <!-- LOGIN AND REGISTER FORM -->
+
+                <div class="form-container" id="formContainer">
+
+    <button type="button" class="back-button" id="backButton">
+        <span class="back-arrow">←</span>
+        Back to options
+    </button>
+
+    <h3 id="formTitle">Login</h3>
+
+    <p class="form-subtitle" id="formSubtitle">
+        Enter your account credentials.
+    </p>
+
+    <form id="accountForm">
+
+        <div class="form-fields" id="formFields"></div>
+
+        <button type="submit" class="submit-button" id="submitButton">
+            Login
+        </button>
+
+    </form>
+
+    <p class="switch-text" id="switchText"></p>
+
+</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="select.js"></script>
+
+</body>
+</html>

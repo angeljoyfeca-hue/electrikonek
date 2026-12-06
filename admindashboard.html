@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b3c91">
+
+    <title>ElectriKonek | LGU Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admindashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+                <h2>Electri<span>Konek</span></h2>
+                <p>LGU ADMIN PORTAL</p>
+            </div>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-section="dashboard">
+                <i class="fa-solid fa-table-columns"></i> Dashboard
+            </button>
+
+            <button class="nav-link" data-section="applications">
+                <i class="fa-solid fa-file-circle-check"></i> Applications
+                <span class="nav-count" id="pendingCount">0</span>
+            </button>
+
+            <button class="nav-link" data-section="verification">
+                <i class="fa-solid fa-shield-halved"></i> Verification Records
+            </button>
+
+            <button class="nav-link" data-section="subscription">
+                <i class="fa-solid fa-credit-card"></i> Subscription
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <i class="fa-solid fa-circle-question"></i>
+                <h4>Need Assistance?</h4>
+                <p>Contact the ElectriKonek support team.</p>
+                <a href="mailto:support@electrikonek.com">Contact Support</a>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p>Welcome to your ElectriKonek admin portal.</p>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h4 id="adminName">LGU Administrator</h4>
+                    <p>LGU Admin</p>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+
+            <section class="page-section active" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span>LGU ADMINISTRATOR PORTAL</span>
+                        <h1>Welcome back, <strong id="welcomeName">Administrator!</strong></h1>
+                        <p>Manage your community's accounts, registration applications, and platform activities.</p>
+                    </div>
+                    <i class="fa-solid fa-bolt banner-icon"></i>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Platform Overview</h3>
+                        <p>Monitor your ElectriKonek platform activity.</p>
+                    </div>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <div><p>Total Applications</p><h2 id="totalUsers">0</h2></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                        <div><p>Pending Applications</p><h2 id="pendingApplications">0</h2></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                        <div><p>Approved Accounts</p><h2 id="approvedApplications">0</h2></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></div>
+                        <div><p>Rejected Applications</p><h2 id="rejectedApplications">0</h2></div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Applications</h3>
+                                <p>Latest submitted registration requests.</p>
+                            </div>
+                            <button class="text-button" data-goto="applications">View All <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Applicant</th>
+                                        <th>Account Type</th>
+                                        <th>Date Submitted</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentApplications"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Account Summary</h3>
+                                <p>Applications by account type.</p>
+                            </div>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="fa-solid fa-user-tie blue-text"></i> LGU Admin</span>
+                            <strong id="adminTotal">0</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="fa-solid fa-screwdriver-wrench orange-text"></i> Electrician</span>
+                            <strong id="electricianTotal">0</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span><i class="fa-solid fa-user green-text"></i> Customer</span>
+                            <strong id="customerTotal">0</strong>
+                        </div>
+
+                        <div class="quick-action">
+                            <h4>Quick Action</h4>
+                            <p>Review submitted registration requests.</p>
+                            <button class="primary-button" data-goto="applications">
+                                <i class="fa-solid fa-eye"></i> Review Applications
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel system-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>System Information</h3>
+                            <p>Current platform information.</p>
+                        </div>
+                        <span class="active-label">● Active</span>
+                    </div>
+
+                    <div class="system-grid">
+                        <div><span>Platform Name</span><strong>ElectriKonek</strong></div>
+                        <div><span>Account Type</span><strong>LGU Administrator</strong></div>
+                        <div><span>Portal Status</span><strong>Operational</strong></div>
+                        <div><span>Subscription</span><strong id="dashboardPlan">Basic Plan</strong></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- APPLICATIONS -->
+
+            <section class="page-section" id="applications">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Application Management</h2>
+                        <p>Review and manage submitted account registration requests.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid small-stats">
+                    <div class="stat-card"><div><p>Pending</p><h2 id="appPending">0</h2></div></div>
+                    <div class="stat-card"><div><p>Approved</p><h2 id="appApproved">0</h2></div></div>
+                    <div class="stat-card"><div><p>Rejected</p><h2 id="appRejected">0</h2></div></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading toolbar">
+                        <div>
+                            <h3>Registration Requests</h3>
+                            <p>All submitted applications.</p>
+                        </div>
+
+                        <div class="filters">
+                            <input type="search" id="applicationSearch" placeholder="Search applicant...">
+
+                            <select id="statusFilter">
+                                <option value="All">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+
+                            <select id="accountFilter">
+                                <option value="All">All Account Types</option>
+                                <option value="LGU Admin">LGU Admin</option>
+                                <option value="Electrician">Electrician</option>
+                                <option value="Customer">Customer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Email Address</th>
+                                    <th>Account Type</th>
+                                    <th>Date Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="applicationsEmpty">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <h3>No Applications Found</h3>
+                        <p>There are no registration requests matching your search.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- VERIFICATION -->
+
+            <section class="page-section" id="verification">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Verification Records</h2>
+                        <p>Monitor the verification status of submitted accounts.</p>
+                    </div>
+
+                    <button class="primary-button" id="exportRecords">
+                        <i class="fa-solid fa-download"></i> Export Records
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div><p>Total Records</p><h2 id="recordTotal">0</h2></div></div>
+                    <div class="stat-card"><div><p>Verified</p><h2 id="recordApproved">0</h2></div></div>
+                    <div class="stat-card"><div><p>Pending</p><h2 id="recordPending">0</h2></div></div>
+                    <div class="stat-card"><div><p>Rejected</p><h2 id="recordRejected">0</h2></div></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading toolbar">
+                        <div>
+                            <h3>Verification History</h3>
+                            <p>Account registration and review records.</p>
+                        </div>
+                        <input type="search" id="verificationSearch" placeholder="Search records...">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Account Type</th>
+                                    <th>Email</th>
+                                    <th>Submitted Date</th>
+                                    <th>Review Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verificationTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="verificationEmpty">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <h3>No Verification Records</h3>
+                        <p>Records will appear here after registration.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SUBSCRIPTION -->
+
+            <section class="page-section" id="subscription">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Subscription Management</h2>
+                        <p>Manage your ElectriKonek platform subscription.</p>
+                    </div>
+                </div>
+
+                <div class="current-plan">
+                    <div class="plan-symbol"><i class="fa-solid fa-crown"></i></div>
+                    <div class="plan-info">
+                        <span>CURRENT SUBSCRIPTION</span>
+                        <h2 id="currentPlanName">Basic Plan</h2>
+                        <p id="currentPlanDescription">Essential tools for getting started.</p>
+                    </div>
+                    <div class="plan-price">
+                        <h2 id="currentPlanPrice">Free</h2>
+                        <p id="currentPlanPeriod">No payment required</p>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Available Plans</h3>
+                        <p>Choose a subscription plan for your platform.</p>
+                    </div>
+                </div>
+
+                <div class="plans-grid">
+
+                    <div class="plan-card">
+                        <div class="plan-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3>Basic Plan</h3>
+                        <p>Essential tools for getting started.</p>
+                        <h2>Free <small>/ forever</small></h2>
+                        <ul>
+                            <li>Basic dashboard access</li>
+                            <li>User registration monitoring</li>
+                            <li>Application management</li>
+                            <li>Basic verification records</li>
+                        </ul>
+                        <button class="plan-button" data-plan="Basic">Select Basic</button>
+                    </div>
+
+                    <div class="plan-card featured">
+                        <span class="popular">POPULAR</span>
+                        <div class="plan-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Pro Plan</h3>
+                        <p>More tools for growing communities.</p>
+                        <h2>₱999 <small>/ month</small></h2>
+                        <ul>
+                            <li>Everything in Basic</li>
+                            <li>Advanced reports</li>
+                            <li>Priority support</li>
+                            <li>Extended platform monitoring</li>
+                        </ul>
+                        <button class="plan-button" data-plan="Pro">Select Pro</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-icon"><i class="fa-solid fa-building"></i></div>
+                        <h3>Enterprise Plan</h3>
+                        <p>Advanced tools for larger communities.</p>
+                        <h2>₱2,499 <small>/ month</small></h2>
+                        <ul>
+                            <li>Everything in Pro</li>
+                            <li>Advanced analytics</li>
+                            <li>Dedicated support</li>
+                            <li>Enhanced reporting tools</li>
+                        </ul>
+                        <button class="plan-button" data-plan="Enterprise">Select Enterprise</button>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Subscription History</h3>
+                            <p>Records of subscription plan changes.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Date Selected</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subscriptionHistory"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 ElectriKonek. All Rights Reserved.</span>
+                <span>LGU Administrator Portal</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="appModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <div>
+                <h3>Applicant Details</h3>
+                <p>Review registration information.</p>
+            </div>
+            <button id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="modal-details" id="modalDetails"></div>
+        <div class="modal-actions" id="modalActions"></div>
+    </div>
+</div>
+
+<script src="admindashboard.js"></script>
+
+</body>
+</html>
